@@ -1,0 +1,141 @@
+/* ============================================================
+   ACTIVIDAD #5 - DESIGN SYSTEM / UI KIT
+   Sistema de Control de Rescate y Adopcion Animal
+   Refugio Manta - Manabi
+   Autor: Suarez Choez Juan Leonardo
+   ============================================================ */
+
+/* ---------- 1. DESIGN SYSTEM - VARIABLES :root ---------- */
+/* Paleta corporativa completa pedida en la guia */
+:root{
+  --color-primario:#1B7A6B;      /* Verde principal - botones, encabezados */
+  --color-primario-oscuro:#145E53; /* Hover del primario */
+  --color-secundario:#F2A541;    /* Naranja - acciones secundarias */
+  --color-secundario-oscuro:#D98A1F;
+  --color-exito:#2E9E5B;         /* Verde exito */
+  --color-error:#D64545;         /* Rojo peligro / error */
+  --color-advertencia:#E8A020;    /* Amarillo advertencia */
+  --color-fondo:#F6F8F7;
+  --color-superficie:#FFFFFF;
+  --color-texto:#22292B;
+  --color-texto-suave:#5A6A6E;
+  --color-borde:#DCE5E2;
+  --radio-sm:8px;
+  --radio-md:12px;
+  --radio-lg:16px;
+  --sombra-sm:0 2px 8px rgba(0,0,0,.08);
+  --sombra-md:0 8px 24px rgba(0,0,0,.10);
+  --fuente-principal:'Segoe UI',system-ui,Arial,sans-serif;
+}
+
+/* ---------- 2. REGLA GENERAL - MODELO DE CAJAS ---------- */
+/* box-sizing: border-box evita que padding y borde agranden el elemento */
+*{box-sizing:border-box;margin:0;padding:0}
+
+/* ---------- 3. TIPOGRAFIA BASE Y ESTRUCTURA ---------- */
+body{
+  font-family:var(--fuente-principal);
+  background:var(--color-fondo);
+  color:var(--color-texto);
+  line-height:1.6;
+  font-size:16px;
+}
+.container{max-width:1100px;margin:0 auto;padding:24px 16px}
+.header{background:var(--color-primario);color:#fff;padding:24px 0}
+.header h1{font-size:1.9rem}
+.seccion{
+  background:var(--color-superficie);
+  border:1px solid var(--color-borde);
+  border-radius:var(--radio-lg);
+  padding:22px;margin:20px 0;
+  box-shadow:var(--sombra-sm);
+}
+.seccion h2{color:var(--color-primario);margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.fila{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* ---------- 4. BOTONES ---------- */
+/* Clase comun .btn evita duplicar codigo en todos los botones */
+.btn{
+  display:inline-block;border:none;cursor:pointer;
+  padding:12px 20px;border-radius:var(--radio-sm);
+  font-weight:700;font-size:1rem;transition:.2s;
+}
+/* Boton primario */
+.btn-primario{background:var(--color-primario);color:#fff}
+.btn-primario:hover{background:var(--color-primario-oscuro);transform:translateY(-1px)}
+/* Boton secundario */
+.btn-secundario{background:var(--color-secundario);color:#222}
+.btn-secundario:hover{background:var(--color-secundario-oscuro);color:#fff}
+/* Boton peligro */
+.btn-peligro{background:var(--color-error);color:#fff}
+.btn-peligro:hover{background:#B32E2E}
+/* CORRECCIoN ACCESIBILIDAD: :focus visible en los 3 botones */
+.btn-primario:focus-visible,.btn-secundario:focus-visible,.btn-peligro:focus-visible{
+  outline:3px solid var(--color-secundario);outline-offset:3px;
+}
+
+/* ---------- 5. FORMULARIOS ---------- */
+.campo{margin-bottom:14px}
+.campo label{display:block;font-weight:700;margin-bottom:6px}
+/* Clase comun para input, select y textarea */
+.input,.select{
+  width:100%;padding:12px;
+  border:2px solid var(--color-borde);
+  border-radius:var(--radio-sm);
+  font:inherit;background:#fff;
+}
+/* CORRECCION: efecto visual al recibir el foco */
+.input:focus,.select:focus{
+  border-color:var(--color-primario);
+  outline:none;
+  box-shadow:0 0 0 3px rgba(27,122,107,.18);
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* ---------- 6. TARJETAS (CARDS) ---------- */
+.card{
+  background:var(--color-superficie);
+  border:1px solid var(--color-borde);
+  border-radius:var(--radio-md); /* Bordes redondeados */
+  overflow:hidden;
+  box-shadow:var(--sombra-sm); /* Sombra */
+  transition:.2s;
+}
+.card:hover{box-shadow:var(--sombra-md);transform:translateY(-2px)}
+.card-img{height:150px;display:flex;align-items:center;justify-content:center;font-size:4rem;background:#EAF4F1}
+.card-body{padding:16px}
+
+/* ---------- 7. BADGES Y ALERTAS ---------- */
+/* Clase comun .badge */
+.badge{
+  display:inline-block;padding:5px 12px;border-radius:999px;
+  font-size:.82rem;font-weight:800;text-transform:uppercase;
+}
+/* Urgencia del caso */
+.badge-alta{background:#FDE8E8;color:#9B1C1C}
+.badge-media{background:#FEF3C7;color:#92400E}
+.badge-baja{background:#D1FAE5;color:#065F46}
+/* Estado del caso */
+.badge-exito{background:#D1FAE5;color:#065F46}
+.badge-info{background:#DBEAFE;color:#1E40AF}
+/* Alertas */
+.alerta{padding:14px 16px;border-radius:var(--radio-sm);margin:12px 0;border-left:5px solid}
+.alerta-exito{background:#ECFDF5;border-color:var(--color-exito)}
+.alerta-error{background:#FEF2F2;border-color:var(--color-error)}
+.alerta-advertencia{background:#FFFBEB;border-color:var(--color-advertencia)}
+
+/* Tabla de demostracion */
+.tabla{width:100%;border-collapse:collapse}
+.tabla th,.tabla td{padding:12px;text-align:left;border-bottom:1px solid var(--color-borde)}
+.tabla th{background:var(--color-primario);color:#fff}
+
+/* ---------- 8. DISENO ADAPTABLE Y ACCESIBLE ---------- */
+@media(max-width:700px){
+  .form-grid{grid-template-columns:1fr} /* Formulario a 1 columna en celular */
+  .header h1{font-size:1.5rem}
+  .btn{width:100%;text-align:center}
+  .tabla{font-size:.85rem}
+}
+/* Respeta usuarios con reduccion de movimiento */
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Kit - Sistema de Rescate Animal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Encabezado del Design System -->
+  <header class="header"><div class="container">
+    <h1>Sistema de Rescate y Adopcion Animal</h1>
+    <p>Refugio Manta - Manabi | Libreria de Componentes UI - Actividad #5</p>
+  </div></header>
+
+  <main class="container">
+    <!-- 1. BOTONES -->
+    <section class="seccion" aria-label="Botones">
+      <h2>1. Botones</h2>
+      <p>Primario, secundario y peligro con hover y focus.</p>
+      <div class="fila">
+        <button class="btn btn-primario">Guardar Rescate</button>
+        <button class="btn btn-secundario">Ver Rescates</button>
+        <button class="btn btn-peligro">Eliminar Caso</button>
+      </div>
+    </section>
+
+    <!-- 2. FORMULARIOS -->
+    <section class="seccion" aria-label="Formularios">
+      <h2>2. Formularios</h2>
+      <form>
+        <div class="form-grid">
+          <div class="campo">
+            <label for="nombre">Nombre provisional</label>
+            <input class="input" id="nombre" type="text" placeholder="Ej: Michi" required>
+          </div>
+          <div class="campo">
+            <label for="especie">Especie</label>
+            <select class="select" id="especie">
+              <option>Perro</option><option>Gato</option><option>Fauna Silvestre</option>
+            </select>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="ubic">Ubicacion del rescate</label>
+          <input class="input" id="ubic" type="text" placeholder="Ej: Centro de Manta">
+        </div>
+        <button class="btn btn-primario" type="submit">Registrar Rescate</button>
+      </form>
+    </section>
+
+    <!-- 3. TARJETAS -->
+    <section class="seccion" aria-label="Tarjetas de animales">
+      <h2>3. Tarjetas (Cards)</h2>
+      <div class="grid">
+        <article class="card"><div class="card-img" aria-hidden="true">🐱</div><div class="card-body">
+          <h3>Michi - Caso 002</h3><p>Gata encontrada en el centro de Manta.</p><br>
+          <span class="badge badge-baja">Baja</span> <span class="badge badge-exito">Lista para adopcion</span>
+        </div></article>
+        <article class="card"><div class="card-img" aria-hidden="true">🐶</div><div class="card-body">
+          <h3>Max - Caso 003</h3><p>Perro en recuperacion veterinaria.</p><br>
+          <span class="badge badge-alta">Alta</span> <span class="badge badge-info">En tratamiento</span>
+        </div></article>
+        <article class="card"><div class="card-img" aria-hidden="true">🦜</div><div class="card-body">
+          <h3>Kiwi - Caso 004</h3><p>Fauna silvestre en observacion.</p><br>
+          <span class="badge badge-media">Media</span> <span class="badge badge-info">En recuperacion</span>
+        </div></article>
+      </div>
+    </section>
+
+    <!-- 4. ALERTAS Y BADGES -->
+    <section class="seccion" aria-label="Alertas y badges">
+      <h2>4. Alertas y Badges</h2>
+      <div class="alerta alerta-exito" role="alert">✅ Caso registrado correctamente.</div>
+      <div class="alerta alerta-advertencia" role="alert">⚠️ Este caso necesita revision veterinaria.</div>
+      <div class="alerta alerta-error" role="alert">❌ Error al guardar. Intente de nuevo.</div>
+      <p>Urgencia: <span class="badge badge-alta">Alta</span> <span class="badge badge-media">Media</span> <span class="badge badge-baja">Baja</span></p>
+    </section>
+  </main>
+
+  <footer class="container" style="text-align:center;color:#5A6A6E">
+    <p>Actividad #5 - Suarez Choez Juan Leonardo - UTM - Desarrollo de Sistemas Informaticos</p>
+  </footer>
+</body>
+</html>
