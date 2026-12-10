@@ -40,3 +40,4 @@ Regla general: `* { box-sizing: border-box }`
 
 ## Reutilizacion en Actividad #6
 Copiar `style.css` al proyecto de rescates y aplicar las mismas clases en `index.html`, `reportar.html` y `rescates.html`.
+Actualización para Pull Request hacia develop.
